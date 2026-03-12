@@ -1,0 +1,225 @@
+﻿
+@model ASSEMBLY_MGMT.Models.assembly_monitor
+
+@{
+    ViewBag.Title = "Report Order & Pack By Station";
+}
+
+@*<h2>mgmt_queue_assy</h2>*@
+
+<style>
+    .p_Header {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 1.8em;
+        font-weight: 600;
+    }
+
+    .p_Header2 {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 2em;
+        font-weight: 600;
+    }
+
+    .g_gridHeader {
+        /* font-family: "Times New Roman", Times, serif;*/
+        font-size: large;
+        font-weight: 700;
+    }
+
+    .g_gridDetail {
+        /* font-family: "Times New Roman", Times, serif;*/
+        font-size: medium;
+        font-weight: 600;
+    }
+
+    .table-container {
+        max-height: 680px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        /*background-color: #1f0c63;*/
+        /*background-color: #083c5f;*/
+        background-color: #083c5f;
+        z-index: 1;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        /*border: 1px solid #000000;*/
+        border: 1px solid #ddd;
+        /*background-color: #39e5a0;*/
+    }
+</style>
+
+<div class="row">
+    <div class="col-9 d-flex justify-content-between align-items-center mt-3 mb-2">
+        <div class="row">
+            <p class="mb-1 fs-2 fw-bolder">REPORT ORDER & PACK BY STATION </p>
+        </div>
+
+    </div>       
+    @*<div class="row">
+        <p class="ps-5 pe-0 pt-2 pb-3 fs-6 fw-bolder">@string.Format("{0:dd MMM yyyy HH:mm}", DateTime.Now)</p>
+    </div>*@
+    <div class="col-3 d-flex justify-content-between align-items-center mt-3 mb-2">
+        @using (Html.BeginForm("mgmt_report_by_station", "Assembly", FormMethod.Get))
+        {
+            <section class="layout">
+                <div class="row">
+                    <div class="col-auto fs-6 fw-bolder"> <label style="margin-top:6px"> Station :</label></div>
+
+                    <div class="col-md-auto fs-6">
+                        <select class="form-select" aria-label=".form-select" name="ddlStation">
+                            <option value="@ViewBag.ddlStation" selected>
+                                @ViewBag.ddlStation
+                                @{
+                                    @*if (@ViewBag.ddlProduct == null)
+                                        {
+                                            @Html.Raw("ALL");
+                                        }
+                                        else
+                                        {*@
+                                    @Html.Raw("")// @ViewBag.ddlProduct //; @Html.Raw("")
+
+                                    //}
+                                }
+                            </option>
+                            @*<option value="STATION"> Station </option>*@
+                            @foreach (var str in Model.ListMapping)
+                            {
+                                <option value="@str.mapping_table_no"> @str.mapping_table_no </option>
+                            }
+
+                        </select>
+                    </div>
+                    <div class="col-md-auto">
+                        <input id="submit" type="submit" value="view" class="btn btn-dark" />
+                    </div>
+                </div>
+            </section>
+        }
+
+
+    </div>
+</div>
+
+<div class="card text-dark bg-light mb-0 mt-2">
+    <div class="card-header text-center border-0 ps-1 pe-1 pt-2 pb-2">
+        <p class="mb-1 fs-3 fw-bolderc fw-bolder">STATION : @Model.paraStation</p>
+    </div>
+</div>
+<div class="card text-black bg-white mt-1 mb-0">
+    <div class="table-responsive border rounded shadow-sm">
+        <table class="table table-bordered table-striped table-hover mb-0" id="ListTable">
+            <thead class="table-dark text-white">
+                <tr>
+                    <th><p class="mt-1 mb-1 g_gridHeader">PART</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader">DESCRIPTION</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-danger">ORDER</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-success">PACK</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-warning">WAITING</p></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var data in Model.ListAssyOrderByStations)
+                {
+                    <tr>
+                        <td><p class="mt-0 mb-0 g_gridDetail">@Html.DisplayFor(modelItem => data.part)</td>
+                        <td><p class="mt-0 mb-0 g_gridDetail">@Html.DisplayFor(modelItem => data.description)</td>
+                        <td><p class="mt-0 mb-0 g_gridDetail text-center ">@Html.DisplayFor(modelItem => data.count_order)</p></td>
+                        <td><p class="mt-0 mb-0 g_gridDetail text-center ">@Html.DisplayFor(modelItem => data.count_pack_sation)</p></td>
+                        <td><p class="mt-0 mb-0 g_gridDetail text-center ">@Html.DisplayFor(modelItem => data.count_pack_waiting)</p></td>
+
+                    </tr>
+                }
+
+            </tbody>
+            <tfoot class="table-success text-white">
+                <tr>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center"></p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-dark">Summary</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-danger">@Model.sum_order_by_station</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-success">@Model.sum_pack_by_station</p></th>
+                    <th><p class="mt-1 mb-1 g_gridHeader text-center text-warning">@Model.sum_waiting_by_station</p></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+
+        setInterval(function () {
+            window.location.href = window.location.href;
+           /* $("#ListTable").load("/Assembly/RefreshTableData");*/
+        }, 20000); //10 sec
+
+
+    // 🔁 Reset Index logic
+        $("#btnQueueUpdate").on("click", function () {
+            const idQueue = $("#idQueue").val();
+            const idSerial = $("#idSerial").val();
+
+            //if (!confirm("Are you sure you want to update Queue?")) return;
+            $.ajax({
+                url: '@Url.Action("UpdatedQueueComplete", "Assembly")',
+                type: "POST",
+                data: {
+                        para_idQueue: idQueue,
+                        para_idSerial: idSerial
+                },
+                success: function (res) {
+                    if (res.success) {
+                        alert("🔁 Updated successfully!");
+                        location.reload();
+                    } else {
+                        alert("❌ Update failed: " + (res.message || ""));
+                    }
+                },
+                error: function () {
+                    alert("⚠️ Server error while resetting index.");
+                }
+            });
+        });
+
+        $("#btnKB").on("click", function () {
+            const idQueue = $("#idQueue2").val();
+            const idSerial = $("#idSerial2").val();
+
+            //if (!confirm("Are you sure you want to update Queue?")) return;
+            $.ajax({
+                url: '@Url.Action("UpdatedQueueComplete", "Assembly")',
+                type: "POST",
+                data: {
+                        para_idQueue: idQueue,
+                        para_idSerial: idSerial
+                },
+                success: function (res) {
+                    if (res.success) {
+                        alert("🔁 Updated successfully!");
+                        location.reload();
+                    } else {
+                        alert("❌ Update failed: " + (res.message || ""));
+                    }
+                },
+                error: function () {
+                    alert("⚠️ Server error while resetting index.");
+                }
+            });
+        });
+
+        //location.reload();
+    </script>
+}

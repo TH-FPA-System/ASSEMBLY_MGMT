@@ -1,0 +1,109 @@
+﻿@model ASSEMBLY_MGMT.Models.assembly_monitor
+
+@{
+    ViewBag.Title = "Station Management";
+}
+
+@*<h2>mgmt_work_station</h2>*@
+
+<style>
+</style>
+
+<div class="row">
+    <div class="col-10 d-flex justify-content-between align-items-center mt-3 mb-2">
+        <p class="mb-1 fs-2 fw-bolder">SET STATION</p>
+    </div>
+    <div class="col-2 d-flex justify-content-between align-items-center mt-3 mb-2">
+
+    </div>
+</div>
+
+<div class="card text-dark bg-light mb-0 mt-2">
+    <div class="card-header border-0 ps-1 pe-1 pt-2 pb-2">
+        <button id="btnMappingActive" class="btn btn-warning fs-6 fw-bolder" style="height:40px;">
+            <i class="bi bi-arrow-repeat"></i> Select All
+        </button>
+        <button id="btnStationUpdate" class="btn btn-success fs-6 fw-bolder" style="height:40px;">
+            <i class="bi bi-arrow-repeat"></i> Save
+        </button>
+    </div>
+</div>
+<div class="card text-dark bg-light mb-0 mt-1">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-1"></div>
+            <div class="col-5">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>STATION</th>
+                            <th>SELECT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListMapping)
+                        {
+                            <tr>
+                              
+                                <td>@item.mapping_station</td>
+                                <td>
+                                    <input type="checkbox"
+                                           name="selectedIds"
+                                           value="@item.mapping_id"
+                                           checked="@item.mapping_active" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+            <div class="col-6 text-center mt-3 mb-2">
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        $("#btnStationUpdate").on("click",function () {
+
+        var ids = [];
+
+            $('input[name="selectedIds"]:checked').each(function () {
+                ids.push($(this).val());
+            });
+
+            if (ids.length === 0) {
+                alert('Please select at least one item');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("UpdateStation", "Assembly")',
+                type: 'POST',
+                data: { para_check: ids },
+                success: function () {
+                    alert('Updated successfully');
+                    location.reload(); // refresh page
+                }
+            });
+        });
+
+        $("#btnMappingActive").on("click", function () {
+            if (!confirm("Are you sure you want to reset Mapping Active?")) return;
+            $.ajax({
+                url: '@Url.Action("ResetMappingActive", "Assembly")',
+                type: 'POST',
+                //data: { para_check: ids },
+                success: function () {
+                    alert('Updated successfully');
+                    location.reload(); // refresh page
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - ASSEMBLY MANAGEMENT</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+@*<body style="height:100%" class="min-vh-100">*@
+<body class="bg-light-purple d-flex flex-column flex-nowrap min-vh-100">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container-fluid" style="height: 40px;">
+            <a class="navbar-brand pt-0 fs-4" style="height: 40px;" href="@Url.Action("", "")">
+                <img style="height:40px;" src="data:image/png;base64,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" />
+                ASSEMBLY MANAGEMENT
+            </a>
+            @*@Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })*@
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li><a class="nav-link pt-1 @(Url.Action("mgmt_queue_assy", "Assembly") == Url.Action() ? "active" : "")" href="@Url.Action("mgmt_queue_assy", "Assembly")">Queue</a></li>
+                    <li><a class="nav-link pt-1 @(Url.Action("mgmt_work_station", "Assembly") == Url.Action() ? "active" : "")" href="@Url.Action("mgmt_work_station", "Assembly")">Station</a></li>
+                    <li><a class="nav-link pt-1 @(Url.Action("mgmt_show_demand", "Assembly") == Url.Action() ? "active" : "")" href="@Url.Action("mgmt_show_demand", "Assembly")">Report All Station</a></li>
+                    <li><a class="nav-link pt-1 @(Url.Action("mgmt_report_by_station", "Assembly") == Url.Action() ? "active" : "")" href="@Url.Action("mgmt_report_by_station", "Assembly")">Report By Station</a></li>
+
+
+                    @*<li>@Html.ActionLink("Assembly", "mgmt_queue_assy", "Assembly", new { area = "" }, new { @class = "nav-link" })</li>
+        <li>@Html.ActionLink("Assembly", "mgmt_work_station", "Assembly", new { area = "" }, new { @class = "nav-link" })</li>
+        <li>@Html.ActionLink("Assembly", "mgmt_show_demand", "Assembly", new { area = "" }, new { @class = "nav-link" })</li>*@
+                </ul>
+            </div>
+        </div>
+    </nav>
+    @*<div class="container body-content">*@
+    <div class="container-fluid body-content pt-0 mt-0 mb-2 flex-grow-1">
+        @RenderBody()
+        <hr />
+    </div>
+    <footer>
+        <p>&copy; @DateTime.Now.Year Fisher&Paykel Appliances (Thailand) - ASSEMBLY MANAGEMENT</p>
+    </footer>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
